@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package demo;
+
+option java_package = "com.haiwaidao.game.gameNexus.demo.proto";
+option java_multiple_files = true;
+
+// 协议号见 demo_id.proto
+message HeartBeatReq {}
+message HeartBeatResp { int64 time = 1; }
+
+message LoginReq { string token = 1; }
+message LoginResp {
+  int64 playerId = 1;
+  int32 sid = 2;
+  int32 nodeId = 3;
+  int64 gold = 4;
+}
+
+message EchoReq { string text = 1; }
+message EchoResp {
+  string text = 1;
+  int32 nodeId = 2;   // 处理该请求的 Logic 节点，用于观察迁移
+}
+
+message AddGoldReq { int32 amount = 1; }
+message AddGoldResp { int64 gold = 1; }
+
+message GoldPush { int64 gold = 1; }
+
+message ShardInfoReq {}
+message ShardInfoResp {
+  int32 shardId = 1;
+  int32 online = 2;
+  int64 totalGoldAdded = 3;
+}

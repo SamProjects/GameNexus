@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.haiwaidao.game</groupId>
+        <artifactId>gamenexus-parent</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+    <artifactId>nexus-cluster</artifactId>
+    <description>节点注册、分片表、选主、迁移与再平衡</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.haiwaidao.game</groupId>
+            <artifactId>nexus-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.haiwaidao.game</groupId>
+            <artifactId>nexus-net</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.lettuce</groupId>
+            <artifactId>lettuce-core</artifactId>
+            <optional>true</optional>
+        </dependency>
+    </dependencies>
+</project>

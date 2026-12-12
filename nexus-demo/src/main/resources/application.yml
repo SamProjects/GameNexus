@@ -1,0 +1,23 @@
+# 单进程开发模式：网关 + Logic 在同一进程，集群元数据与数据都在内存。
+# 生产：网关进程 role=gateway，Logic 进程 role=logic，cluster.store=redis，data.store=jdbc。
+gamenexus:
+  node:
+    id: 1
+    role: all
+  protocol:
+    id-enum: com.haiwaidao.game.gameNexus.demo.proto.DemoMsgId
+    message-packages:
+      - com.haiwaidao.game.gameNexus.demo.proto
+  cluster:
+    store: local
+  gateway:
+    ws-port: 8000
+    login-msg-ids: [10001]
+    heartbeat-msg-id: 1
+  logic:
+    port: 9000
+  data:
+    store: memory
+
+demo:
+  token-secret: change-me-please-0123456789

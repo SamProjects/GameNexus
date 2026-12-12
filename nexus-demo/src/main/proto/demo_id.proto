@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+// 协议号枚举放在独立的 proto 包，避免与同名推送消息（如 GoldPush）冲突
+package demo.id;
+
+option java_package = "com.haiwaidao.game.gameNexus.demo.proto";
+option java_multiple_files = true;
+
+// 常量名 X 对应消息 XReq / XResp（请求/响应）或 X（推送），框架自动配对
+enum DemoMsgId {
+  NoUse = 0;
+  HeartBeat = 1;
+  Echo = 100;
+  AddGold = 101;
+  GoldPush = 102;
+  ShardInfo = 103;
+  Login = 10001;
+}
